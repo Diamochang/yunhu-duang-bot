@@ -1,8 +1,9 @@
 [project]
 name = "yunhu-duang-bot"
 version = "0.1.0"
-description = "Add your description here"
+description = "An on-schedule timekeeping bot for Yunhu. Just to commemorate a time-announcement bot that once appeared in the Fediverse."
 readme = "README.md"
+license = "AGPL-3.0-or-later"
 requires-python = ">=3.12"
 dependencies = [
     "webtypy>=0.1.7",

@@ -1,7 +1,10 @@
 {
 	"name": "yunhu-duang-bot",
-	"version": "0.0.0",
-	"private": true,
+	"version": "0.1.0",
+	"private": false,
+	"description": "An on-schedule timekeeping bot for Yunhu. Just to commemorate a time-announcement bot that once appeared in the Fediverse.",
+	"homepage": "https://github.com/Diamochang/yunhu-duang-bot",
+	"license": "AGPL-3.0-or-later",
 	"scripts": {
 		"deploy": "uv run pywrangler deploy",
 		"dev": "uv run pywrangler dev",
@@ -9,5 +12,9 @@
 	},
 	"devDependencies": {
 		"wrangler": "^4.67.0"
+	},
+	"bugs": {
+		"url": "https://github.com/Diamochang/yunhu-duang-bot/issues",
+		"email": "diamochang@yeah.net"
 	}
 }
