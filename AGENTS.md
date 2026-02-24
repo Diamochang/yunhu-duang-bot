@@ -4,6 +4,8 @@ STOP. Your knowledge of Cloudflare Workers / Yunhu APIs and limits may be outdat
 
 ## Docs
 
+You MUST use Playwright MCP Server to view the all docs. Please follow the steps one by one, as you ONLY have one browser.
+
 ### CF Workers
 
 - https://developers.cloudflare.com/workers/
@@ -13,9 +15,11 @@ For all limits and quotas, retrieve from the product's `/platform/limits/` page.
 
 ### Yunhu
 
- - General (Bot API): `https://www.yhchat.com/document/1-3`(For contents, check the list in `<ul data-v-1d10b057="" role="menu" class="ant-menu ant-menu-inline ant-menu-root ant-menu-light" style="flex: 2 1 0%; height: 100%;">`)
- - Subscribe to Message Events (Example in official SDK): `https://github.com/yhchat/bot-python-sdk/blob/main/yunhu/subscription.py`
- - User API: `https://yh-api.yyyyt.top/api/v1/` (For contents, check the list in `<ul class="vp-sidebar-links">`)
+The Bot API and User API for Yunhu are entirely different. Please read carefully.
+
+ - Bot API Introduction: `https://www.yhchat.com/document/1-3` (For all APIs, check the sidebar)
+ - Subscribe to Message Events (Example in official SDK): `https://github.com/yhchat/bot-python-sdk/raw/refs/heads/main/yunhu/subscription.py`
+ - User API: Check the SIDEBAR of `https://yh-api.yyyyt.top/api/v1/` for all APIs.
 
 For limits, see `https://www.yhchat.com/document/1-4`.
 

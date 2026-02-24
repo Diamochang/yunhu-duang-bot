@@ -1,23 +1,111 @@
-## Usage
+# 正点报时bot
 
-You can run the Worker defined by your new project by executing `wrangler dev` in this
-directory. This will start up an HTTP server and will allow you to iterate on your
-Worker without having to restart `wrangler`.
+一个单纯为了纪念联邦宇宙曾经出现的 duangbot 而创建的云湖报时机器人，基于 Cloudflare Workers。支持整点报时、时区设置、频率调节和催睡模式。
 
-### Types and autocomplete
+[点击这里](https://yhfx.jwznb.com/share?key=WCbqkmu9GMJ6&ts=1771945359)去云湖添加机器人，由于尚未部署，目前暂不能使用。
 
-This project also includes a pyproject.toml file with some requirements which
-set up autocomplete and type hints for this Python Workers project.
+## 功能特性
 
-To get these installed you'll need `uv`, which you can install by following
-https://docs.astral.sh/uv/getting-started/installation/.
+- 🕐 **整点报时**: 默认每个整点自动发送报时消息
+- 🌍 **多时区支持**: 用户可自定义时区（GMT+8 为默认）
+- ⚙️ **频率调节**: 支持每 12 小时 2 / 4 / 7 / 12 个正点的发送频率，其中群聊只支持设置 2 / 4 个正点。
+- 😴 **催睡模式**: 群聊和个人两种催睡提醒，群聊催睡由机器人完成，个人催睡调用开发者事先登录的账户完成（有保持连续在线的奇效）
+- 🔧 **指令控制**: 通过云湖内设置的指令 ID 对应指令控制机器人行为
 
-Once `uv` is installed, you can run the following:
+## 指令说明
 
-```
+| 功能 | 参数 | 适用范围 |
+|------|------|----------|
+| 设置时区 | 时区名称 | 私聊/群聊 |
+| 设置频率 | 2 / 4 / 7 / 12 | 私聊/群聊 |
+| 开启催睡模式 | 无（直发） | 私聊/群聊 |
+| 关闭催睡模式 | 无（直发） | 私聊/群聊 |
+
+## 部署指南
+
+### 1. 环境准备
+
+你需要事先通过 `pip install uv` 安装 uv，然后下载安装 Node.js。
+
+```bash
+# 安装依赖
 uv venv
 uv sync
+
+# 安装 wrangler
+npm install -g wrangler
 ```
 
-Then point your editor's Python plugin at the `.venv` directory. You should then have working
-autocomplete and type information in your editor.
+### 2. 云湖平台配置
+
+1. 在云湖官网控制台创建机器人
+2. 在云湖平台创建指令，指令名字和配置参考项目开发者的机器人来，然后将指令 ID 记下。
+
+### 3. 配置设置
+
+```bash
+# 设置机器人Token (敏感信息)
+npx wrangler secret put BOT_TOKEN
+# BOT_TOKEN 替换为你的云湖机器人 Token，需要在创建机器人后于控制台查看
+
+# 设置开发者账户密码 (敏感信息)
+npx wrangler secret put DEVELOPER_PASSWORD
+# DEVELOPER_PASSWORD 替换为你的云湖账户密码
+
+# 修改 wrangler.jsonc 中的配置变量（位于 vars 字段），包括指令 ID
+```
+
+### 4. 部署到 Cloudflare
+
+```bash
+# 开发模式测试
+npx wrangler dev
+
+# 正式部署
+npx wrangler deploy
+```
+
+然后回到云湖官网控制台，设置消息推送 URL 为: `https://{你的 Worker 名称}.{你的子域名名称}.workers.dev/webhook`。
+
+## 使用方法
+
+### 私聊使用
+
+- 机器人会默认每小时发送报时消息
+- 发送指令 `2315 Asia/Shanghai` 修改时区
+- 发送指令 `2314 8` 设置每12小时发送8个正点
+- 发送指令 `2316` 申请个人催睡模式
+
+### 群聊使用
+
+- 机器人默认每12小时发送2个正点
+- 管理员发送指令 `2315 Asia/Tokyo` 修改群时区
+- 管理员发送指令 `2314 4` 设置每12小时发送4个正点
+- 管理员发送指令 `2316` 启用群催睡模式
+
+## 开发者功能
+
+当用户申请个人催睡模式时：
+1. 机器人会向开发者私聊发送申请通知
+2. 开发者审批后，机器人会使用开发者账户向用户发送催睡提醒
+3. 催睡时间为凌晨 1:00、2:00、3:00
+
+## API 端点
+
+- `POST /webhook` - 接收云湖消息 webhook
+- `GET /health` - 健康检查
+- `GET /schedule` - 手动触发定时任务
+
+## 本地开发
+
+```bash
+# 启动开发服务器
+npm run dev
+
+# 或使用 uv
+uv run pywrangler dev
+```
+
+## 许可证
+
+[AGPL-3.0-or-later](LICENSE)

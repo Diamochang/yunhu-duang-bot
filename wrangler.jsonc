@@ -28,6 +28,20 @@
 	},
 	"observability": {
 		"enabled": true
+	},
+	"vars": {
+		"DEFAULT_TIMEZONE": "Asia/Shanghai",
+		"DEFAULT_PRIVATE_FREQUENCY": "12",
+		"DEFAULT_GROUP_FREQUENCY": "2",
+		"SLEEP_REMINDER_TIMES": "01:00,02:00,03:00",
+		"SLEEP_REMINDER_MESSAGE": "该睡觉啦！熬夜伤身，早点休息哦~ 😴",
+		"DEVELOPER_EMAIL": "your-email@example.com",
+		"TIMEZONE_INSTRUCTION_ID": "2315",
+		"FREQUENCY_INSTRUCTION_ID": "2314",
+		"ENABLE_SLEEP_INSTRUCTION_ID": "2316",
+		"DISABLE_SLEEP_INSTRUCTION_ID": "2317",
+		"TIME_ANNOUNCEMENT_TEMPLATE": "{duang}",
+		"LOGGING_LEVEL": "INFO"
 	}
 	/**
 	 * Smart Placement
@@ -46,7 +60,6 @@
 	 * Note: Use secrets to store sensitive data.
 	 * https://developers.cloudflare.com/workers/configuration/secrets/
 	 */
-	// "vars": {  "MY_VARIABLE": "production_value" }
 	/**
 	 * Static Assets
 	 * https://developers.cloudflare.com/workers/static-assets/binding/
